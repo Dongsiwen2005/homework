@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多校区餐饮与配送平台</title>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <h1>多校区餐饮与配送平台</h1>
+
+  <div class="role-bar" id="roleBar">
+    <button class="role-btn active" data-role="student">学生</button>
+    <button class="role-btn" data-role="stall">档口</button>
+    <button class="role-btn" data-role="courier">配送员</button>
+    <button class="role-btn" data-role="admin">管理员</button>
+  </div>
+
+  <div class="nav-bar" id="navBar">
+    <button class="nav-btn active" data-panel="menu" data-roles="student,admin">分时菜单</button>
+    <button class="nav-btn" data-panel="group" data-roles="student">拼单</button>
+    <button class="nav-btn" data-panel="stall" data-roles="stall,admin">档口停售</button>
+    <button class="nav-btn" data-panel="kitchen" data-roles="stall,admin">备餐交接</button>
+    <button class="nav-btn" data-panel="delivery" data-roles="courier,admin">配送</button>
+    <button class="nav-btn" data-panel="stats" data-roles="admin">履约统计</button>
+  </div>
+
+  <!-- 分时菜单 -->
+  <section id="panel-menu" class="panel active">
+    <h2>分时菜单</h2>
+    <div class="row">
+      <label>星期
+        <select id="weekdaySelect">
+          <option value="周一">周一</option>
+          <option value="周二">周二</option>
+          <option value="周三">周三</option>
+          <option value="周四">周四</option>
+          <option value="周五">周五</option>
+          <option value="周六">周六</option>
+          <option value="周日">周日</option>
+        </select>
+      </label>
+      <button onclick="buildWeek()" data-admin-only>重置本周菜单</button>
+    </div>
+    <div id="menuDesc" class="summary"></div>
+    <div id="menu"></div>
+  </section>
+
+  <!-- 拼单 -->
+  <section id="panel-group" class="panel">
+    <h2>拼单</h2>
+    <div class="row">
+      <label>拼单号 <input id="groupId" placeholder="自动生成"></label>
+      <button onclick="newGroupId()">生成拼单号</button>
+    </div>
+    <div class="row">
+      <button onclick="createGroup()">甲创建拼单</button>
+      <button onclick="addMember()">乙加入</button>
+      <button onclick="changeBuilding()">改楼栋</button>
+      <button onclick="reconfirm()">重新确认楼栋</button>
+      <button onclick="submitGroup()">提交拼单</button>
+      <button onclick="exitMember()">乙退出</button>
+      <button onclick="transfer()">转交发起权</button>
+    </div>
+    <div class="row">
+      <label>新楼栋 <input id="newBuilding" value="A2"></label>
+    </div>
+    <div id="groupSummary" class="summary"></div>
+    <pre id="groupOut"></pre>
+  </section>
+
+  <!-- 档口停售 -->
+  <section id="panel-stall" class="panel">
+    <h2>档口停售</h2>
+    <div class="row">
+      <label>档口 <input id="stallId" value="S01"></label>
+      <label>餐品 <input id="dishId" value="D02"></label>
+      <button onclick="stopDish()">停售</button>
+    </div>
+    <div id="stopSummary" class="summary"></div>
+    <pre id="stopOut"></pre>
+  </section>
+
+  <!-- 备餐交接 -->
+  <section id="panel-kitchen" class="panel">
+    <h2>备餐与交接</h2>
+    <div class="row">
+      <label>订单号 <input id="statusOrderId" placeholder="自动生成"></label>
+      <button onclick="newOrderId()">生成订单号</button>
+      <button onclick="createDemoOrder()">创建示例订单</button>
+    </div>
+    <div id="itemList"></div>
+    <div class="row">
+      <label>明细 <select id="statusItemId"></select></label>
+      <label>状态
+        <select id="statusValue">
+          <option value="making">制作中</option>
+          <option value="ready">已出餐</option>
+          <option value="cancelled">已取消</option>
+          <option value="handed_over">已交接</option>
+        </select>
+      </label>
+      <button onclick="setItemStatus()">改明细状态</button>
+      <button onclick="canPickup()">检查整单可取</button>
+    </div>
+    <div id="pickupSummary" class="summary"></div>
+    <pre id="statusOut"></pre>
+  </section>
+
+  <!-- 配送 -->
+  <section id="panel-delivery" class="panel">
+    <h2>配送</h2>
+
+    <h3>配送员负责楼栋</h3>
+    <div class="row">
+      <label>配送员 <input id="courierBuildingsCourier" value="C01"></label>
+      <button onclick="showCourierBuildings(document.getElementById('courierBuildingsCourier').value)">查询</button>
+    </div>
+    <div id="courierBuildingsSummary" class="summary"></div>
+
+    <h3>创建任务</h3>
+    <div class="row">
+      <label>任务号 <input id="taskIdCreate" placeholder="自动生成"></label>
+      <label>订单号 <input id="taskOrderId" placeholder="自动生成"></label>
+      <label>楼栋 <input id="taskBuildingId" value="A1"></label>
+      <button onclick="createTask()">创建任务</button>
+    </div>
+    <div id="taskCreateSummary" class="summary"></div>
+    <pre id="taskCreateOut"></pre>
+
+    <h3>申领任务</h3>
+    <div class="row">
+      <label>任务号 <input id="taskId" placeholder="自动生成"></label>
+      <label>配送员 <input id="courierId" value="C01"></label>
+      <button onclick="claimTask()">申领</button>
+    </div>
+    <div id="taskSummary" class="summary"></div>
+    <pre id="taskOut"></pre>
+
+    <h3>查看任务</h3>
+    <div class="row">
+      <label>配送员 <input id="viewCourierId" value="C01"></label>
+      <button onclick="loadCourierTasks()">查看任务</button>
+    </div>
+    <div id="courierTaskList"></div>
+    <div id="viewTaskSummary" class="summary"></div>
+    <pre id="viewTaskOut"></pre>
+
+    <h3>改派任务</h3>
+    <div class="row">
+      <label>任务号 <input id="reassignTaskId" placeholder="自动生成"></label>
+      <label>新配送员 <input id="newCourier" value="C02"></label>
+      <label>楼栋 <input id="reassignBuilding" value="A1"></label>
+      <button onclick="reassignTask()">改派</button>
+    </div>
+    <div id="reassignSummary" class="summary"></div>
+    <pre id="reassignOut"></pre>
+
+    <h3>送达确认</h3>
+    <div class="row">
+      <label>订单号 <input id="deliverOrderId" placeholder="自动生成"></label>
+      <label>到达时间 <input id="arrivedAt" placeholder="12:18"></label>
+      <label>交接时间 <input id="handoverAt" placeholder="12:23"></label>
+      <label>配送员 <input id="deliverCourierId" value="C01"></label>
+      <button onclick="fillNow()">填当前时间</button>
+      <button onclick="confirmDelivery()">确认送达</button>
+    </div>
+    <div id="deliverSummary" class="summary"></div>
+    <pre id="deliverOut"></pre>
+  </section>
+
+  <!-- 履约统计 -->
+  <section id="panel-stats" class="panel">
+    <h2>午高峰履约统计</h2>
+    <div class="row">
+      <label>服务区
+        <select id="statArea">
+          <option value="A区">A区</option>
+          <option value="B区">B区</option>
+          <option value="C区">C区</option>
+        </select>
+      </label>
+      <label>时段
+        <select id="statSlot">
+          <option value="12:00-12:15">12:00-12:15</option>
+          <option value="12:15-12:30">12:15-12:30</option>
+          <option value="11:30-12:30">11:30-12:30</option>
+        </select>
+      </label>
+      <button onclick="loadStats()">查询准时率</button>
+    </div>
+    <div id="statsSummary" class="summary"></div>
+    <pre id="statsOut"></pre>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
