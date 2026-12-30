@@ -1,0 +1,13 @@
+backend/venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.log
+backend/docs/evidence/*.png
+backend/docs/evidence/*.jpg
+backend/docs/evidence/*.jpeg
+backend/media/
+.idea/
+.vscode/
+.DS_Store
