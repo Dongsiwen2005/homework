@@ -1,0 +1,3 @@
+{'ok': True, 'affected': ['O-AT04-1']}
+O-AT04-1: [{'itemId': 'I1', 'dishId': 'D01', 'spec': '标准', 'qty': 2, 'price': 12, 'ownerId': 'U01', 'status': 'making', 'refundAmount': 0}, {'itemId': 'I2', 'dishId': 'D02', 'spec': '标准', 'qty': 1, 'price': 15, 'ownerId': 'U02', 'status': 'cancelled', 'refundAmount': 15}]
+O-AT04-2: [{'itemId': 'I4', 'dishId': 'D02', 'spec': '标准', 'qty': 1, 'price': 15, 'ownerId': 'U03', 'status': 'making', 'refundAmount': 0}]

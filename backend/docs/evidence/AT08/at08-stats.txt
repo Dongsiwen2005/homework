@@ -1,0 +1,1 @@
+{'ok': True, 'total': 5, 'onTime': 4, 'rate': 0.8, 'slot': '12:00-12:15'}

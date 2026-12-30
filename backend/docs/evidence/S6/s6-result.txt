@@ -1,0 +1,3 @@
+group1: {'ok': True, 'refund': 15, 'deliveredItems': 2, 'slot': '12:00-12:15', 'total': 1, 'onTime': 0, 'rate': 0.0}
+group2: {'ok': True, 'refund': 0, 'deliveredItems': 3, 'singleRate': 1.0, 'mergedRate': 0.5, 'cumulativeDelivered': 5}
+S6 all passed

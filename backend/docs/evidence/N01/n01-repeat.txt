@@ -1,0 +1,2 @@
+first: {'ok': False, 'msg': '已提交，请勿重复'}
+repeat: {'ok': False, 'msg': '已提交，请勿重复'}

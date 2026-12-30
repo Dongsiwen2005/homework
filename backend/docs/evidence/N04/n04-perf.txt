@@ -1,0 +1,2 @@
+cold: {'ok': True, 'total': 7458, 'onTime': 3619, 'rate': 0.48525073746312686, 'slot': '12:00-12:15'} cost=0.295s
+repeat: {'ok': True, 'total': 7458, 'onTime': 3619, 'rate': 0.48525073746312686, 'slot': '12:00-12:15'} cost=0.253s

@@ -1,0 +1,5 @@
+{'ok': True, 'groupId': 'G-AT02', 'totalAmount': 24, 'memberSummary': [{'userId': 'U01', 'items': [{'dishId': 'D01', 'spec': '标准', 'qty': 2, 'price': 12, 'ownerId': 'U01'}], 'amount': 24}]}
+{'ok': True, 'totalAmount': 39, 'memberSummary': [{'userId': 'U01', 'items': [{'dishId': 'D01', 'spec': '标准', 'qty': 2, 'price': 12, 'ownerId': 'U01'}], 'amount': 24}, {'userId': 'U02', 'items': [{'dishId': 'D02', 'spec': '标准', 'qty': 1, 'price': 15, 'ownerId': 'U02'}], 'amount': 15}]}
+{'ok': False, 'msg': '只能修改自己的明细'}
+{'ok': True, 'needReconfirm': True}
+{'ok': False, 'msg': '楼栋变更后需重新确认'}

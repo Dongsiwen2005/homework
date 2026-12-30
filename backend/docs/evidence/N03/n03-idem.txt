@@ -1,0 +1,4 @@
+stop1: {'ok': True, 'affected': ['O-N03']}
+refund count after stop1: 1
+stop2: {'ok': True, 'affected': []}
+refund count after stop2: 1

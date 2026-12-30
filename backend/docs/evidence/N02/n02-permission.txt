@@ -1,0 +1,2 @@
+{'ok': False, 'msg': '无权查看交接凭证'}
+{'ok': True, 'taskId': 'T001', 'orderId': 'O-S6-1', 'buildingId': 'A1', 'courierId': 'C01', 'status': 'claimed', 'proofMedia': []}

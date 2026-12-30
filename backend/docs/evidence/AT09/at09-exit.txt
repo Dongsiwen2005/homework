@@ -1,0 +1,7 @@
+{'ok': True, 'groupId': 'G-AT09', 'totalAmount': 24, 'memberSummary': [{'userId': 'U01', 'items': [{'dishId': 'D01', 'spec': '标准', 'qty': 2, 'price': 12, 'ownerId': 'U01'}], 'amount': 24}]}
+{'ok': True, 'totalAmount': 39, 'memberSummary': [{'userId': 'U01', 'items': [{'dishId': 'D01', 'spec': '标准', 'qty': 2, 'price': 12, 'ownerId': 'U01'}], 'amount': 24}, {'userId': 'U02', 'items': [{'dishId': 'D02', 'spec': '标准', 'qty': 1, 'price': 15, 'ownerId': 'U02'}], 'amount': 15}]}
+before exit total: 39
+{'ok': True, 'totalAmount': 24, 'initiatorId': 'U01', 'memberSummary': [{'userId': 'U01', 'items': [{'dishId': 'D01', 'spec': '标准', 'qty': 2, 'price': 12, 'ownerId': 'U01'}], 'amount': 24}]}
+after exit total: 24
+{'ok': True, 'initiatorId': 'U02'}
+old initiator submit: {'ok': False, 'msg': '非发起人不能提交'}

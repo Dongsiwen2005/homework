@@ -1,0 +1,2 @@
+12:18 arrived, 12:23 handover: {'ok': True, 'onTime': False, 'promisedTime': '12:20'}
+12:20 handover: {'ok': True, 'onTime': True, 'promisedTime': '12:20'}

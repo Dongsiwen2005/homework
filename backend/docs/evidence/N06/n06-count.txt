@@ -1,0 +1,2 @@
+S6 G1 delivered: 1
+S6 G2 delivered: 2

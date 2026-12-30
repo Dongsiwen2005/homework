@@ -1,0 +1,7 @@
+{'ok': True, 'itemId': 'I1', 'status': 'cancelled'}
+{'ok': True, 'itemId': 'I2', 'status': 'making'}
+{'ok': True, 'itemId': 'I2', 'status': 'ready'}
+{'ok': True, 'itemId': 'I3', 'status': 'making'}
+mixed pickup: {'ok': False, 'msg': '尚有未出餐项', 'item': 'I3'}
+{'ok': True, 'itemId': 'I3', 'status': 'ready'}
+all ready pickup: {'ok': True}

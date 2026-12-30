@@ -1,0 +1,8 @@
+{'ok': True, 'taskId': 'T-AT10'}
+{'ok': True, 'taskId': 'T-AT10', 'courierId': 'C01'}
+reassign to C02 (A1): {'ok': True, 'taskId': 'T-AT10', 'courierId': 'C02'}
+old C01 get_task: {'ok': False, 'msg': '无权查看交接凭证'}
+new C02 get_task: {'ok': True, 'taskId': 'T-AT10', 'buildingId': 'A1', 'courierId': 'C02', 'orderId': 'O-AT10', 'proofMedia': [], 'status': 'claimed'}
+old C01 confirm: {'ok': False, 'msg': '非当前负责人不能确认送达'}
+new C02 confirm: {'ok': True, 'onTime': True, 'promisedTime': '12:20'}
+reassign to C02 wrong building: {'ok': False, 'msg': '目标配送员不负责该楼栋'}

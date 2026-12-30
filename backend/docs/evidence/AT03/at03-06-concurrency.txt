@@ -1,0 +1,4 @@
+submit: [{'ok': True, 'groupId': 'G-CONC-1', 'totalAmount': 12, 'memberSummary': [{'userId': 'U1', 'items': [{'dishId': 'D01', 'spec': '标准', 'qty': 1, 'price': 12, 'ownerId': 'U1'}], 'amount': 12}]}, {'ok': False, 'msg': 'D01 余量不足'}, {'ok': True, 'groupId': 'G-CONC-3', 'totalAmount': 12, 'memberSummary': [{'userId': 'U3', 'items': [{'dishId': 'D01', 'spec': '标准', 'qty': 1, 'price': 12, 'ownerId': 'U3'}], 'amount': 12}]}]
+submit_ok_count: 2 expected: 2
+claim: [{'ok': False, 'msg': '任务申领中'}, {'ok': True, 'taskId': 'T-CONC', 'courierId': 'C02'}]
+claim_ok_count: 1 expected: 1
